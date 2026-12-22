@@ -8,7 +8,8 @@ uses
   Mask, Buttons, Menus, DBClient, ppViewr, ppReport, ppPrnabl, ppCtrls, ppBands,
   ppRelatv, ppCache, ppVar, ppModule, daDatMod, ppDB, ppDBPipe, ppDBBDE, ppStrtch,
   ppSubRpt, DBTables, ppMemo, ppRegion, ppEndUsr, ppTmplat, ppTypes, contnrs,
-  ExtDlgs, jpeg, ppDsgnDB, ppClass, ppComm, ppProd;
+  ExtDlgs, jpeg, ppDsgnDB, ppClass, ppComm, ppProd, XPMenu, RzLaunch, ppArchiv,
+  ppParameter, ppDesignLayer, System.Actions, Vcl.ActnList;
 
 const cArrayElementsCount = 5;
 
