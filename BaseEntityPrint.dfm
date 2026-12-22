@@ -1,270 +1,333 @@
 object fBaseEntityPrint: TfBaseEntityPrint
-  Left = 130
-  Top = 116
-  Width = 790
-  Height = 580
+  Left = 142
+  Top = 106
   HelpContext = 9
-  Caption = '\'
+  Caption = 'Client Report Generator'
+  ClientHeight = 553
+  ClientWidth = 764
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
-  Font.Height = -13
+  Font.Height = -11
   Font.Name = 'MS Sans Serif'
   Font.Style = []
   KeyPreview = True
   OldCreateOrder = False
   PopupMenu = pmList
-  Position = poDesktopCenter
+  Position = poScreenCenter
   Scaled = False
   OnCreate = FormCreate
   OnDestroy = FormDestroy
-  OnShow = FormShow
   PixelsPerInch = 96
-  TextHeight = 16
+  TextHeight = 13
   object sbList: TStatusBar
     Left = 0
-    Top = 523
-    Width = 774
+    Top = 534
+    Width = 764
     Height = 19
     Panels = <>
     SimplePanel = True
   end
-  object tbList: TToolBar
+  object CoolBar1: TCoolBar
     Left = 0
     Top = 0
-    Width = 774
-    Height = 30
+    Width = 764
+    Height = 81
+    AutoSize = True
+    Bands = <
+      item
+        Control = tbList
+        ImageIndex = -1
+        MinHeight = 52
+        Width = 754
+      end
+      item
+        Control = tbarZoom
+        ImageIndex = -1
+        MinHeight = 19
+        Text = #1057#1090#1088#1072#1085#1080#1094#1072
+        Width = 184
+      end
+      item
+        Break = False
+        Control = tbarPage
+        ImageIndex = -1
+        MinHeight = 19
+        Text = #1052#1072#1097#1072#1073' %'
+        Width = 566
+      end>
     BorderWidth = 1
-    Caption = 'tbList'
-    EdgeBorders = [ebTop, ebBottom]
-    Flat = True
-    Images = ilList
-    PopupMenu = pmList
-    TabOrder = 1
-    object tbDesigner: TToolButton
-      Left = 0
+    Images = DM.il24x24
+    object tbList: TToolBar
+      Left = 11
       Top = 0
-      Hint = 'Дизайнер'
-      Caption = 'tbDesigner'
-      ImageIndex = 9
-      ParentShowHint = False
-      ShowHint = True
-    end
-    object ToolButton4: TToolButton
-      Left = 23
-      Top = 0
-      Width = 8
-      Caption = 'ToolButton4'
-      ImageIndex = 9
-      Style = tbsSeparator
-    end
-    object tbPrint: TToolButton
-      Tag = 1
-      Left = 31
-      Top = 0
-      Hint = 'Печат'
-      Caption = 'Print'
-      ImageIndex = 0
-      ParentShowHint = False
-      PopupMenu = pmList
-      ShowHint = True
-      OnClick = tbPrintClick
-    end
-    object ToolButton3: TToolButton
-      Left = 54
-      Top = 0
-      Width = 8
-      Caption = 'ToolButton3'
-      ImageIndex = 10
-      PopupMenu = pmList
-      Style = tbsSeparator
-    end
-    object tbFirst: TToolButton
-      Tag = 6
-      Left = 62
-      Top = 0
-      Hint = 'Първа страница'
-      Caption = 'First'
-      ImageIndex = 1
-      ParentShowHint = False
-      PopupMenu = pmList
-      ShowHint = True
-      OnClick = tbFirstClick
-    end
-    object tbPrevious: TToolButton
-      Tag = 7
-      Left = 85
-      Top = 0
-      Hint = 'Предишна страница'
-      Caption = 'Previous'
-      ImageIndex = 2
-      ParentShowHint = False
-      PopupMenu = pmList
-      ShowHint = True
-      OnClick = tbPreviousClick
-    end
-    object ePage: TMaskEdit
-      Left = 108
-      Top = 0
-      Width = 51
-      Height = 22
-      Hint = 'Страница'
-      AutoSelect = False
-      AutoSize = False
-      EditMask = '99999;0; '
-      MaxLength = 5
-      PopupMenu = pmList
+      Width = 494
+      Height = 52
+      Align = alNone
+      AutoSize = True
+      ButtonHeight = 52
+      ButtonWidth = 65
+      Caption = 'tbList'
+      EdgeOuter = esNone
+      Images = DM.il24x24
+      ShowCaptions = True
       TabOrder = 0
-      Text = '1'
-      OnKeyPress = ePageKeyPress
+      object tbPrint: TToolButton
+        Left = 0
+        Top = 0
+        Action = acPrint
+        ImageIndex = 0
+        ParentShowHint = False
+        ShowHint = True
+      end
+      object ToolButton12: TToolButton
+        Left = 65
+        Top = 0
+        Width = 8
+        Caption = 'ToolButton12'
+        ImageIndex = 4
+        Style = tbsSeparator
+      end
+      object ToolButton9: TToolButton
+        Left = 73
+        Top = 0
+        Action = acFirstPage
+        ImageIndex = 35
+        ParentShowHint = False
+        ShowHint = True
+      end
+      object ToolButton10: TToolButton
+        Left = 138
+        Top = 0
+        Action = acPriorPage
+        ImageIndex = 36
+        ParentShowHint = False
+        ShowHint = True
+      end
+      object ToolButton11: TToolButton
+        Left = 203
+        Top = 0
+        Action = acNextPage
+        ImageIndex = 37
+        ParentShowHint = False
+        ShowHint = True
+      end
+      object ToolButton2: TToolButton
+        Left = 268
+        Top = 0
+        Action = acLastPage
+        ImageIndex = 38
+        ParentShowHint = False
+        ShowHint = True
+      end
+      object ToolButton13: TToolButton
+        Left = 333
+        Top = 0
+        Width = 8
+        Caption = 'ToolButton13'
+        ImageIndex = 8
+        Style = tbsSeparator
+      end
+      object tbZoom: TToolButton
+        Tag = 2
+        Left = 341
+        Top = 0
+        Hint = #1053#1072' '#1096#1080#1088#1080#1085#1072#1090#1072' '#1085#1072' '#1089#1090#1088#1072#1085#1080#1094#1072#1090#1072
+        Caption = #1052#1072#1097#1072#1073
+        DropdownMenu = pmZoom
+        ImageIndex = 10
+        ParentShowHint = False
+        ShowHint = True
+        Style = tbsDropDown
+        OnClick = tbZoomClick
+      end
+      object ToolButton4: TToolButton
+        Left = 421
+        Top = 0
+        Width = 8
+        Caption = 'ToolButton4'
+        ImageIndex = 8
+        Style = tbsSeparator
+      end
+      object tbClose: TToolButton
+        Left = 429
+        Top = 0
+        Action = acClose
+        ImageIndex = 16
+        ParentShowHint = False
+        ShowHint = True
+      end
     end
-    object tbNext: TToolButton
-      Tag = 8
-      Left = 159
-      Top = 0
-      Hint = 'Следваща страница'
-      Caption = 'Next'
-      ImageIndex = 3
-      ParentShowHint = False
-      PopupMenu = pmList
-      ShowHint = True
-      OnClick = tbNextClick
-    end
-    object tbLast: TToolButton
-      Tag = 9
-      Left = 182
-      Top = 0
-      Hint = 'Последна страница'
-      Caption = 'Last'
-      ImageIndex = 4
-      ParentShowHint = False
-      PopupMenu = pmList
-      ShowHint = True
-      OnClick = tbLastClick
-    end
-    object ToolButton1: TToolButton
-      Left = 205
-      Top = 0
-      Width = 8
-      Caption = 'ToolButton1'
-      ImageIndex = 9
-      PopupMenu = pmList
-      Style = tbsSeparator
-    end
-    object tbZoomWhole: TToolButton
-      Tag = 12
-      Left = 213
-      Top = 0
-      Hint = 'Цяла страница'
-      Caption = 'Whole'
-      Down = True
-      Grouped = True
-      ImageIndex = 5
-      ParentShowHint = False
-      PopupMenu = pmList
-      ShowHint = True
-      Style = tbsCheck
-      OnClick = tbZoomWholeClick
-    end
-    object tbZoomPage: TToolButton
-      Tag = 13
-      Left = 236
-      Top = 0
-      Hint = 'Ширина на страница'
-      Caption = 'Page'
-      Grouped = True
-      ImageIndex = 6
-      ParentShowHint = False
-      PopupMenu = pmList
-      ShowHint = True
-      Style = tbsCheck
-      OnClick = tbZoomPageClick
-    end
-    object tbZoomNormal: TToolButton
-      Left = 259
-      Top = 0
-      Hint = 'Нормална ширина'
-      Caption = 'Normal'
-      Grouped = True
-      ImageIndex = 7
-      ParentShowHint = False
-      ShowHint = True
-      Style = tbsCheck
-      OnClick = tbZoomNormalClick
-    end
-    object eZoom: TMaskEdit
-      Left = 282
-      Top = 0
-      Width = 51
-      Height = 22
-      Hint = 'Изглед'
-      AutoSelect = False
-      AutoSize = False
-      EditMask = '999\%;0; '
-      MaxLength = 4
-      PopupMenu = pmList
+    object tbarPage: TToolBar
+      Left = 257
+      Top = 54
+      Width = 499
+      Height = 19
+      AutoSize = True
+      ButtonHeight = 19
+      Caption = 'tbZoom'
       TabOrder = 1
-      OnKeyPress = eZoomKeyPress
+      object eZoomPercent: TMaskEdit
+        Left = 0
+        Top = 0
+        Width = 121
+        Height = 19
+        Hint = #1052#1072#1097#1072#1073' '#1085#1072' '#1080#1079#1075#1083#1077#1076#1072' (%)'
+        Ctl3D = False
+        ParentCtl3D = False
+        TabOrder = 0
+        Text = ''
+        OnKeyPress = eZoomPercentKeyPress
+      end
     end
-    object ToolButton5: TToolButton
-      Left = 333
-      Top = 0
-      Width = 8
-      Caption = 'ToolButton5'
-      ImageIndex = 10
-      PopupMenu = pmList
-      Style = tbsSeparator
-    end
-    object tbClose: TToolButton
-      Tag = 16
-      Left = 341
-      Top = 0
-      Hint = 'Изход'
-      Caption = 'Close'
-      ImageIndex = 8
-      ParentShowHint = False
-      PopupMenu = pmList
-      ShowHint = True
-      OnClick = tbCloseClick
+    object tbarZoom: TToolBar
+      Left = 68
+      Top = 54
+      Width = 114
+      Height = 19
+      ButtonHeight = 19
+      TabOrder = 2
+      object ePageNo: TMaskEdit
+        Left = 0
+        Top = 0
+        Width = 121
+        Height = 19
+        Hint = #1052#1072#1097#1072#1073' '#1085#1072' '#1080#1079#1075#1083#1077#1076#1072' (%)'
+        Margins.Bottom = 7
+        Ctl3D = False
+        ParentCtl3D = False
+        TabOrder = 0
+        Text = ''
+        OnKeyPress = ePageNoKeyPress
+      end
     end
   end
-  object repViewer: TppViewer
+  object pDocumentName: TPanel
     Left = 0
-    Top = 64
-    Width = 774
-    Height = 459
-    Align = alClient
-    PopupMenu = pmList
-    Report = repList
-    ZoomPercentage = 100
-    ZoomSetting = zsWholePage
-    OnPageChange = repViewerPageChange
-    OnPrintStateChange = repViewerPrintStateChange
-    OnStatusChange = repViewerStatusChange
-  end
-  object pList: TPanel
-    Left = 0
-    Top = 30
-    Width = 774
-    Height = 34
+    Top = 81
+    Width = 764
+    Height = 32
     Align = alTop
     Alignment = taLeftJustify
-    Caption = ' Дизайнер на печатни форми'
-    Color = clGrayText
     Font.Charset = RUSSIAN_CHARSET
-    Font.Color = clCaptionText
-    Font.Height = -21
+    Font.Color = clWindow
+    Font.Height = -24
     Font.Name = 'Tahoma'
     Font.Style = []
     ParentFont = False
-    TabOrder = 3
+    TabOrder = 2
+    DesignSize = (
+      764
+      32)
+    object iFormImage: TImage
+      Left = 4
+      Top = 4
+      Width = 24
+      Height = 24
+      Picture.Data = {
+        07544269746D6170F6060000424DF60600000000000036000000280000001800
+        0000180000000100180000000000C0060000C40E0000C40E0000000000000000
+        0000808000808000808000808000808000808000808000808000808000808000
+        8080008080008080008080008080008080008080008080008080008080008080
+        0080800080800080800080800080800052525252525221212121212121212121
+        2121212121424242424242424242424242424242424242212121212121212121
+        212121212121525252525252808000808000808000525252DEDEDEDEDEDE4242
+        42424242424242424242424242CECECECECECECECECECECECECECECECECECE42
+        4242424242424242424242424242DEDEDEDEDEDE525252808000808000525252
+        C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6
+        C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C6C652525280
+        8000808000525252A5A5A5A5A5A5A5A5A5000000000000000000000000000000
+        000000000000000000000000000000000000000000000000000000A5A5A5A5A5
+        A5A5A5A552525280800052525273737373737373737373737342424242424242
+        4242424242424242424242424242424242424242424242424242424242424242
+        424242737373737373737373737373525252525252DEDEDEDEDEDEDEDEDEDEDE
+        DEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDE
+        DEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDE525252525252DEDEDE
+        DEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDE737373C6C6C6C6C6
+        C6737373DEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDE52
+        5252525252DEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDE
+        DEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDE
+        DEDEDEDEDEDEDE525252525252DEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDE
+        DEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDE
+        DEDEDEDEDEDEDEDEDEDEDEDEDEDEDE5252525252527373737373737373737373
+        7373737373737373737373737373737373737373737373737373737373737373
+        7373737373737373737373737373737373737373737373525252525252DEDEDE
+        DEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDE3163FF3163
+        FFDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDE52
+        5252525252DEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDE
+        DEDEDE00BD0000BD00DEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDE
+        DEDEDEDEDEDEDE525252525252DEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDE
+        DEDEDEDEDEDEDEDEDEDEDE525252525252DEDEDEDEDEDEDEDEDEDEDEDEDEDEDE
+        DEDEDEDEDEDEDEDEDEDEDEDEDEDEDE5252528080005252525252525252525252
+        52525252525252525252525252525252A5A5A5525252525252A5A5A552525252
+        5252525252525252525252525252525252525252525252808000808000808000
+        808000424242525252424242DEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDE
+        DEDEDEDEDEDEDEDEDEDEDEDEDEDEDEDE4242429C9C9C42424280800080800080
+        8000808000808000808000424242737373424242F7FFFFF7FFFFF7FFFFF7FFFF
+        F7FFFFF7FFFFF7FFFFF7FFFFF7FFFFF7FFFFF7FFFFF7FFFF424242C6C6C64242
+        42808000808000808000808000808000808000424242737373424242FFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        424242C6C6C64242428080008080008080008080008080008080008080004242
+        42424242FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFF424242424242808000808000808000808000808000808000
+        808000808000808000424242FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF42424280800080800080800080800080
+        8000808000808000808000808000808000424242FFFFFFFFFFFFFFFFFFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF4242428080008080
+        00808000808000808000808000808000808000808000808000424242FFFFFFFF
+        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        4242428080008080008080008080008080008080008080008080008080008080
+        0042424242424242424242424242424242424242424242424242424242424242
+        4242424242424242424242808000808000808000808000808000808000808000
+        8080008080008080008080008080008080008080008080008080008080008080
+        0080800080800080800080800080800080800080800080800080800080800080
+        8000}
+      Transparent = True
+    end
+    object pFormCaption: TPanel
+      Left = 32
+      Top = 4
+      Width = 727
+      Height = 24
+      Alignment = taLeftJustify
+      Anchors = [akLeft, akTop, akRight]
+      BevelOuter = bvNone
+      Caption = ' '#1055#1088#1077#1075#1083#1077#1076' '#1085#1072' '#1086#1090#1087#1077#1095#1072#1090#1074#1072#1085#1077
+      Color = clInactiveCaption
+      Font.Charset = RUSSIAN_CHARSET
+      Font.Color = clInactiveCaptionText
+      Font.Height = -16
+      Font.Name = 'Verdana'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+    end
+  end
+  object RepViewer: TppViewer
+    Left = 0
+    Top = 113
+    Width = 764
+    Height = 421
+    Align = alClient
+    BevelOuter = bvNone
+    Color = clBtnShadow
+    DeadSpace = 30
+    PageColor = clWhite
+    PopupMenu = pmList
+    Report = Report
+    ZoomPercentage = 100
+    ZoomSetting = zsWholePage
+    OnClick = tbZoomClick
+    OnPageChange = RepViewerPageChange
+    OnPrintStateChange = RepViewerPrintStateChange
+    OnStatusChange = RepViewerStatusChange
   end
   object ilList: TImageList
-    Left = 460
-    Top = 5
+    Left = 612
+    Top = 37
     Bitmap = {
-      494C01010A000E00040010001000FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
-      0000000000003600000028000000400000004000000001002000000000000040
+      494C0101090034003C0010001000FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      0000000000003600000028000000400000003000000001002000000000000030
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
@@ -389,134 +452,6 @@ object fBaseEntityPrint: TfBaseEntityPrint
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      000000000000000000009C9C9C009C9C9C009C9C9C0000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000009C9C9C0000000000A5A5A500000000009C9C9C009C9C9C000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      00009C9C9C0000000000F7FFFF00F7FFFF00F7FFFF00A5A5A500000000009C9C
-      9C009C9C9C000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000009C9C
-      9C0000000000F7FFFF00F7FFFF00CECECE00CECECE00F7FFFF00F7FFFF00A5A5
-      A500000000009C9C9C009C9C9C00000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      00000000000000000000000000000000000000000000000000009C9C9C000000
-      0000F7FFFF00F7FFFF00CECECE00CECECE00CECECE00CECECE00CECECE00F7FF
-      FF00F7FFFF00A5A5A50000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      000000000000000000000000000000000000000000009C9C9C0000000000F7FF
-      FF00F7FFFF00CECECE00CECECE00CECECE00CECECE00CECECE00CECECE00CECE
-      CE00CECECE00F7FFFF00F7FFFF00000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000009C9C9C0000000000F7FFFF00F7FF
-      FF00CECECE00CECECE00CECECE00CECECE00CECECE00CECECE00CECECE00CECE
-      CE00CECECE00F7FFFF0000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      00000000000000000000000000000000000000000000F7FFFF00F7FFFF00CE63
-      6300CECECE00CECECE00CECECE00CECECE00CECECE00F7FFFF0000000000CECE
-      CE00F7FFFF000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000F7FFFF00F7FF
-      FF00F7FFFF00FF9C9C00CECECE00CECECE00CECECE0000000000F7FFFF000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      00000000000000000000000000000000000000000000C6C6C600000000000000
-      0000F7FFFF00F7FFFF00F7FFFF00FF9C9C00CECECE00CECECE00FF9C9C00F7FF
-      FF00000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      00000000000000000000F7FFFF00F7FFFF00F7FFFF00F7FFFF00000000000000
-      0000F7FFFF000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      00000000000000000000000000000000000000000000CECECE00000000000000
-      000000000000000000000000000000000000F7FFFF0000000000000000000000
-      000000000000F7FFFF0000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      000000000000000000000000000000000000000000000000000000000000CECE
-      CE00000000000000000000000000000000000000000000000000000000000000
-      00000000000000000000FF9C9C00000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000CECECE000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000DEDEDE000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
@@ -778,16 +713,12 @@ object fBaseEntityPrint: TfBaseEntityPrint
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
       000000000000000000000000000000000000424D3E000000000000003E000000
-      2800000040000000400000000100010000000000000200000000000000000000
-      000000000000000000000000FFFFFF0000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      00000000000000000000000000000000FFFFFFFF00000000FFFFFC7F00000000
-      FE7FF81F00000000FE7FF00700000000DE7BE00100000000CE73C00100000000
-      C663800100000000C243000300000000C003000700000000C243800F00000000
-      C663A00700000000CE73382300000000DE7B9E7100000000FE7FCFF800000000
-      FE7FF7FD00000000FFFFF7FF00000000FFFFFFFFFFFFFFFFFFFF8001A0058801
+      2800000040000000300000000100010000000000800100000000000000000000
+      000000000000000000000000FFFFFF00FFFF000000000000FFFF000000000000
+      FE7F000000000000FE7F000000000000DE7B000000000000CE73000000000000
+      C663000000000000C243000000000000C003000000000000C243000000000000
+      C663000000000000CE73000000000000DE7B000000000000FE7F000000000000
+      FE7F000000000000FFFF000000000000FFFFFFFFFFFFFFFFFFFF8001A0058801
       FFFF8FF1AF758BDDFFFF8811A0058801F7CF8B51AF758BDDF3CF8811A0058801
       F1CF8B51AF758BDDF0CF8811A0058801F04F8B51AF758801F0CF8811A0058FFF
       F1CF8B51A0058001F3CF8811BFFD8001F7CF881180018001FFFF8FF180018001
@@ -799,127 +730,241 @@ object fBaseEntityPrint: TfBaseEntityPrint
       000000000000}
   end
   object pmList: TPopupMenu
-    Left = 520
-    Top = 5
+    OwnerDraw = True
+    Left = 643
+    Top = 42
     object N1: TMenuItem
       Tag = 1
-      Caption = 'Печат'
-      ShortCut = 16464
-      OnClick = tbPrintClick
+      Action = acPrint
     end
     object N3: TMenuItem
       Caption = '-'
     end
     object N4: TMenuItem
       Tag = 6
-      Caption = 'Първа страница'
+      Action = acFirstPage
+      Caption = #1055#1098'&'#1088#1074#1072' '#1089#1090#1088#1072#1085#1080#1094#1072
       ShortCut = 16573
-      OnClick = tbFirstClick
     end
     object N5: TMenuItem
       Tag = 7
-      Caption = 'Предишна страница'
+      Action = acPriorPage
+      Caption = #1055#1088#1077'&'#1076#1085#1072' '#1089#1090#1088#1072#1085#1080#1094#1072
       ShortCut = 16603
-      OnClick = tbPreviousClick
     end
     object N6: TMenuItem
       Tag = 8
-      Caption = 'Следваща страница'
+      Action = acNextPage
+      Caption = '&'#1057#1083#1077#1076#1074#1072#1097#1072' '#1089#1090#1088#1072#1085#1080#1094#1072
       ShortCut = 16605
-      OnClick = tbNextClick
     end
     object N7: TMenuItem
       Tag = 9
-      Caption = 'Последен запис'
+      Action = acLastPage
+      Caption = #1055#1086#1089'&'#1083#1077#1076#1085#1072' '#1089#1090#1088#1072#1085#1080#1094#1072
       ShortCut = 16571
-      OnClick = tbLastClick
     end
     object N8: TMenuItem
       Caption = '-'
     end
     object N9: TMenuItem
-      Tag = 11
-      Caption = 'Цяла страница'
+      Tag = 1
+      Action = acZoomWholePage
+      Caption = '&'#1062#1103#1083#1072#1090#1072' '#1089#1090#1088#1072#1085#1080#1094#1072
       ShortCut = 16456
-      OnClick = tbZoomWholeClick
     end
     object N10: TMenuItem
-      Tag = 12
-      Caption = 'Ширина на страница'
+      Tag = 2
+      Action = acZoomWholePage
+      Caption = #1053#1072' &'#1096#1080#1088#1080#1085#1072#1090#1072' '#1085#1072' '#1089#1090#1088#1072#1085#1080#1094#1072
       ShortCut = 16471
-      OnClick = tbZoomPageClick
     end
     object N11: TMenuItem
-      Tag = 13
-      Caption = 'Нормален изглед'
+      Tag = 3
+      Action = acZoomWholePage
+      Caption = '&100 %'
       ShortCut = 16462
-      OnClick = tbZoomNormalClick
     end
     object N12: TMenuItem
       Caption = '-'
     end
     object N13: TMenuItem
       Tag = 16
-      Caption = 'Изход'
+      Caption = '&'#1048#1079#1093#1086#1076
       ShortCut = 16465
-      OnClick = tbCloseClick
     end
   end
-  object repList: TppReport
+  object alMain: TActionList
+    Images = DM.il24x24
+    Left = 705
+    Top = 42
+    object acClose: TAction
+      Caption = #1048#1079#1093#1086#1076
+      Hint = #1048#1079#1093#1086#1076
+      ImageIndex = 8
+      OnExecute = acCloseExecute
+    end
+    object acFirstPage: TAction
+      Caption = #1055#1098#1088#1074#1072
+      Hint = #1055#1098#1088#1074#1072' '#1089#1090#1088#1072#1085#1080#1094#1072
+      ImageIndex = 1
+      OnExecute = acFirstPageExecute
+    end
+    object acPriorPage: TAction
+      Caption = #1055#1088#1077#1076#1085#1072
+      Hint = #1055#1088#1077#1076#1085#1072' '#1089#1090#1088#1072#1085#1080#1094#1072
+      ImageIndex = 2
+      OnExecute = acPriorPageExecute
+    end
+    object acNextPage: TAction
+      Caption = #1057#1083#1077#1076#1074#1072#1097#1072
+      Hint = #1057#1083#1077#1076#1074#1072#1097#1072' '#1089#1090#1088#1072#1085#1080#1094#1072
+      ImageIndex = 3
+      OnExecute = acNextPageExecute
+    end
+    object acLastPage: TAction
+      Caption = #1055#1086#1089#1083#1077#1076#1085#1072
+      Hint = #1055#1086#1089#1083#1077#1076#1085#1072' '#1089#1090#1088#1072#1085#1080#1094#1072
+      ImageIndex = 4
+      OnExecute = acLastPageExecute
+    end
+    object acPrint: TAction
+      Caption = #1055#1077#1095#1072#1090
+      Hint = #1054#1090#1087#1077#1095#1072#1090#1074#1072#1085#1077' '#1085#1072' '#1087#1088#1080#1085#1090#1077#1088
+      ImageIndex = 18
+      ShortCut = 16464
+      OnExecute = acPrintExecute
+    end
+    object acMatrixPrint: TAction
+      Caption = #1055#1077#1095#1072#1090' '#1085#1072' '#1084#1072#1090#1088'. '#1087#1088#1080#1085#1090#1077#1088
+    end
+    object acZoomWholePage: TAction
+      Hint = #1062#1103#1083#1072#1090#1072' '#1089#1090#1088#1072#1085#1080#1094#1072
+      ImageIndex = 0
+      OnExecute = acZoomWholePageExecute
+    end
+    object acZoomPageWidth: TAction
+      Hint = #1053#1072' '#1096#1080#1088#1080#1085#1072#1090#1072' '#1085#1072' '#1089#1090#1088#1072#1085#1080#1094#1072#1090#1072
+      ImageIndex = 0
+      OnExecute = acZoomPageWidthExecute
+    end
+    object acZoom100Percent: TAction
+      Hint = '100 %'
+      ImageIndex = 0
+      OnExecute = acZoom100PercentExecute
+    end
+  end
+  object pmZoom: TPopupMenu
+    OwnerDraw = True
+    Left = 674
+    Top = 42
+    object miZoomWholePage: TMenuItem
+      Tag = 1
+      Action = acZoomWholePage
+      Caption = '&'#1062#1103#1083#1072#1090#1072' '#1089#1090#1088#1072#1085#1080#1094#1072
+    end
+    object miZoomPageWidth: TMenuItem
+      Tag = 2
+      Action = acZoomPageWidth
+      Caption = #1053#1072' &'#1096#1080#1088#1080#1085#1072#1090#1072' '#1085#1072' '#1089#1090#1088#1072#1085#1080#1094#1072
+      Default = True
+    end
+    object miZoom100Percent: TMenuItem
+      Tag = 3
+      Action = acZoom100Percent
+      Caption = '&100 %'
+    end
+  end
+  object Designer: TppDesigner
+    AllowDataSettingsChange = True
+    Caption = #1044#1080#1079#1072#1081#1085#1077#1088' '#1085#1072' '#1087#1077#1095#1072#1090#1085#1080' '#1092#1086#1088#1084#1080
+    DataSettings.SessionType = 'BDESession'
+    DataSettings.AllowEditSQL = False
+    DataSettings.GuidCollationType = gcString
+    DataSettings.IsCaseSensitive = True
+    DataSettings.SQLType = sqBDELocal
+    MergeMenu = AddMenu
+    Position = poDesigned
+    Report = Report
+    IniStorageType = 'IniFile'
+    IniStorageName = '($LocalAppData)\RBuilder\RBuilder.ini'
+    WindowHeight = 400
+    WindowLeft = 100
+    WindowTop = 50
+    WindowWidth = 600
+    Left = 595
+    Top = 3
+  end
+  object Report: TppReport
     AutoStop = False
     PrinterSetup.BinName = 'Default'
     PrinterSetup.DocumentName = 'repSaleDiary'
     PrinterSetup.PaperName = 'A4'
     PrinterSetup.PrinterName = 'Default'
+    PrinterSetup.SaveDeviceSettings = False
     PrinterSetup.mmMarginBottom = 6350
     PrinterSetup.mmMarginLeft = 6350
     PrinterSetup.mmMarginRight = 6350
     PrinterSetup.mmMarginTop = 6350
     PrinterSetup.mmPaperHeight = 297000
     PrinterSetup.mmPaperWidth = 210000
+    PrinterSetup.PaperSize = 9
+    Template.FileName = 'C:\Users\Win7\Desktop\dft.rtm'
     Units = utMillimeters
-    UserName = 'repList'
     AllowPrintToArchive = True
     AllowPrintToFile = True
+    ArchiveFileName = '($MyDocuments)\ReportArchive.raf'
     DeviceType = 'Screen'
-    Left = 70
-    Top = 80
-    Version = '4.11 Pro'
+    DefaultFileDeviceType = 'PDF'
+    EmailSettings.ReportFormat = 'PDF'
+    LanguageID = 'Default'
+    OpenFile = False
+    OutlineSettings.CreateNode = True
+    OutlineSettings.CreatePageNodes = True
+    OutlineSettings.Enabled = False
+    OutlineSettings.Visible = False
+    ThumbnailSettings.Enabled = True
+    ThumbnailSettings.Visible = True
+    ThumbnailSettings.DeadSpace = 30
+    PDFSettings.EmbedFontOptions = [efUseSubset]
+    PDFSettings.EncryptSettings.AllowCopy = True
+    PDFSettings.EncryptSettings.AllowInteract = True
+    PDFSettings.EncryptSettings.AllowModify = True
+    PDFSettings.EncryptSettings.AllowPrint = True
+    PDFSettings.EncryptSettings.Enabled = False
+    PDFSettings.EncryptSettings.KeyLength = kl40Bit
+    PDFSettings.FontEncoding = feAnsi
+    PDFSettings.ImageCompressionLevel = 25
+    RTFSettings.DefaultFont.Charset = DEFAULT_CHARSET
+    RTFSettings.DefaultFont.Color = clWindowText
+    RTFSettings.DefaultFont.Height = -13
+    RTFSettings.DefaultFont.Name = 'Arial'
+    RTFSettings.DefaultFont.Style = []
+    TextFileName = '($MyDocuments)\Report.pdf'
+    TextSearchSettings.DefaultString = '<FindText>'
+    TextSearchSettings.Enabled = False
+    XLSSettings.AppName = 'ReportBuilder'
+    XLSSettings.Author = 'ReportBuilder'
+    XLSSettings.Subject = 'Report'
+    XLSSettings.Title = 'Report'
+    Left = 627
+    Top = 5
+    Version = '15.04'
     mmColumnWidth = 0
     object ppTitleBand2: TppTitleBand
+      Background.Brush.Style = bsClear
       mmBottomOffset = 0
-      mmHeight = 12500
+      mmHeight = 8467
       mmPrintPosition = 0
-      object pTitle: TppLabel
-        UserName = 'pTitle'
-        Caption = 'Caption'
-        Font.Charset = RUSSIAN_CHARSET
-        Font.Color = clBlack
-        Font.Name = 'Arial'
-        Font.Size = 18
-        Font.Style = []
-        Transparent = True
-        mmHeight = 7144
-        mmLeft = 84931
-        mmTop = 2646
-        mmWidth = 21960
-        BandType = 1
-      end
     end
     object ppHeaderBand3: TppHeaderBand
+      Background.Brush.Style = bsClear
       mmBottomOffset = 0
-      mmHeight = 19000
+      mmHeight = 4763
       mmPrintPosition = 0
-      object ppShape4: TppShape
-        UserName = 'Shape4'
-        mmHeight = 6615
-        mmLeft = 0
-        mmTop = 3969
-        mmWidth = 197380
-        BandType = 0
-      end
       object ppSystemTime: TppSystemVariable
         UserName = 'SystemTime'
+        HyperlinkEnabled = False
         VarType = vtDateTime
         Font.Charset = RUSSIAN_CHARSET
         Font.Color = clBlack
@@ -932,49 +977,24 @@ object fBaseEntityPrint: TfBaseEntityPrint
         mmTop = 265
         mmWidth = 36830
         BandType = 0
-      end
-      object ppLabel13: TppLabel
-        UserName = 'Label13'
-        Caption = 'Код'
-        Font.Charset = RUSSIAN_CHARSET
-        Font.Color = clBlack
-        Font.Name = 'Arial'
-        Font.Size = 10
-        Font.Style = []
-        Transparent = True
-        mmHeight = 4233
-        mmLeft = 0
-        mmTop = 5821
-        mmWidth = 6085
-        BandType = 0
+        LayerName = Foreground
       end
     end
     object ppDetailBand3: TppDetailBand
+      Background1.Brush.Style = bsClear
+      Background2.Brush.Style = bsClear
       mmBottomOffset = 0
       mmHeight = 6350
       mmPrintPosition = 0
     end
     object ppFooterBand3: TppFooterBand
+      Background.Brush.Style = bsClear
       mmBottomOffset = 0
       mmHeight = 6350
       mmPrintPosition = 0
-      object ppLabel15: TppLabel
-        UserName = 'Label15'
-        Caption = 'Отпечатано от:'
-        Font.Charset = RUSSIAN_CHARSET
-        Font.Color = clBlack
-        Font.Name = 'Arial CYR'
-        Font.Size = 10
-        Font.Style = []
-        Transparent = True
-        mmHeight = 4233
-        mmLeft = 1588
-        mmTop = 1058
-        mmWidth = 23548
-        BandType = 8
-      end
       object pSystemPage: TppSystemVariable
         UserName = 'pSystemPage'
+        HyperlinkEnabled = False
         VarType = vtPageNo
         Font.Charset = RUSSIAN_CHARSET
         Font.Color = clBlack
@@ -987,10 +1007,12 @@ object fBaseEntityPrint: TfBaseEntityPrint
         mmTop = 1058
         mmWidth = 1852
         BandType = 8
+        LayerName = Foreground
       end
       object pPage: TppLabel
         UserName = 'pPage'
-        Caption = 'Стр.'
+        HyperlinkEnabled = False
+        Caption = #1057#1090#1088'.'
         Font.Charset = RUSSIAN_CHARSET
         Font.Color = clBlack
         Font.Name = 'Arial CYR'
@@ -1002,9 +1024,11 @@ object fBaseEntityPrint: TfBaseEntityPrint
         mmTop = 1058
         mmWidth = 6615
         BandType = 8
+        LayerName = Foreground
       end
       object ppLabel17: TppLabel
         UserName = 'Label17'
+        HyperlinkEnabled = False
         Caption = '/'
         Font.Charset = RUSSIAN_CHARSET
         Font.Color = clBlack
@@ -1017,9 +1041,11 @@ object fBaseEntityPrint: TfBaseEntityPrint
         mmTop = 1058
         mmWidth = 1058
         BandType = 8
+        LayerName = Foreground
       end
       object pSystemPageCount: TppSystemVariable
         UserName = 'pSystemPageCount'
+        HyperlinkEnabled = False
         VarType = vtPageCount
         Font.Charset = RUSSIAN_CHARSET
         Font.Color = clBlack
@@ -1032,54 +1058,113 @@ object fBaseEntityPrint: TfBaseEntityPrint
         mmTop = 1058
         mmWidth = 1852
         BandType = 8
+        LayerName = Foreground
       end
-      object ppLine2: TppLine
-        UserName = 'Line2'
-        Weight = 0.75
-        mmHeight = 2752
-        mmLeft = 0
-        mmTop = 0
-        mmWidth = 197274
-        BandType = 8
+    end
+    object ppDesignLayers1: TppDesignLayers
+      object ppDesignLayer1: TppDesignLayer
+        UserName = 'Foreground'
+        LayerType = ltBanded
+        Index = 0
       end
-      object pUserName: TppVariable
-        UserName = 'rvUserName1'
-        AutoSize = False
-        CalcOrder = 0
-        CalcType = veReportStart
-        Font.Charset = RUSSIAN_CHARSET
-        Font.Color = clBlack
-        Font.Name = 'Arial CYR'
-        Font.Size = 10
-        Font.Style = []
-        OnCalc = rvUserNameCalc
-        Transparent = True
-        mmHeight = 4233
-        mmLeft = 28046
-        mmTop = 1058
-        mmWidth = 56621
-        BandType = 8
-      end
+    end
+    object ppParameterList1: TppParameterList
     end
   end
   object AddMenu: TMainMenu
-    Left = 552
-    Top = 9
-    object Tables1: TMenuItem
+    OwnerDraw = True
+    Left = 660
+    Top = 3
+    object miTables: TMenuItem
       Caption = '&Tables'
       GroupIndex = 11
-      object miSelectTables1: TMenuItem
+      object miSelectTables: TMenuItem
         Caption = '&Select Tables'
+        OnClick = miSelectTablesClick
       end
     end
   end
-  object sdPicture: TSavePictureDialog
-    Left = 143
-    Top = 82
+  object pmPrint: TPopupMenu
+    OwnerDraw = True
+    Left = 564
+    Top = 42
+    object miPrint: TMenuItem
+      Action = acPrint
+      Default = True
+    end
+    object miMatrixPrint: TMenuItem
+      Action = acMatrixPrint
+      Visible = False
+    end
   end
-  object ppBDEPipeline1: TppBDEPipeline
-    UserName = 'BDEPipeline1'
-    Left = 147
-    Top = 211
+  object repArchive: TppArchiveReader
+    ArchiveFileName = '($MyDocuments)\ReportArchive.raf'
+    DefaultFileDeviceType = 'PDF'
+    DeviceType = 'Screen'
+    EmailSettings.ReportFormat = 'PDF'
+    Language = lgDefault
+    PDFSettings.EmbedFontOptions = [efUseSubset]
+    PDFSettings.EncryptSettings.AllowCopy = True
+    PDFSettings.EncryptSettings.AllowInteract = True
+    PDFSettings.EncryptSettings.AllowModify = True
+    PDFSettings.EncryptSettings.AllowPrint = True
+    PDFSettings.EncryptSettings.Enabled = False
+    PDFSettings.EncryptSettings.KeyLength = kl40Bit
+    PDFSettings.FontEncoding = feAnsi
+    PDFSettings.ImageCompressionLevel = 25
+    RTFSettings.DefaultFont.Charset = DEFAULT_CHARSET
+    RTFSettings.DefaultFont.Color = clWindowText
+    RTFSettings.DefaultFont.Height = -13
+    RTFSettings.DefaultFont.Name = 'Arial'
+    RTFSettings.DefaultFont.Style = []
+    OpenFile = False
+    SuppressOutline = False
+    SuppressThumbnails = False
+    TextFileName = '($MyDocuments)\Report.pdf'
+    TextSearchSettings.DefaultString = '<FindText>'
+    TextSearchSettings.Enabled = False
+    XLSSettings.AppName = 'ReportBuilder'
+    XLSSettings.Author = 'ReportBuilder'
+    XLSSettings.Subject = 'Report'
+    XLSSettings.Title = 'Report'
+    Left = 564
+    Top = 4
+    Version = '15.04'
+  end
+  object appStart: TRzLauncher
+    Action = 'Open'
+    ShowMode = smHide
+    Timeout = -1
+    WaitUntilFinished = True
+    Left = 525
+    Top = 5
+  end
+  object XPMenu: TXPMenu
+    DimLevel = 30
+    GrayLevel = 10
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clMenuText
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    Color = clBtnFace
+    IconBackColor = clBtnFace
+    MenuBarColor = clBtnFace
+    SelectColor = clHighlight
+    SelectBorderColor = clHighlight
+    SelectFontColor = clMenuText
+    DisabledColor = clInactiveCaption
+    SeparatorColor = clBtnFace
+    CheckedColor = clHighlight
+    IconWidth = 24
+    DrawSelect = True
+    UseSystemColors = True
+    OverrideOwnerDraw = False
+    Gradient = False
+    FlatMenu = False
+    AutoDetect = False
+    Active = True
+    Left = 496
+    Top = 56
   end
 end

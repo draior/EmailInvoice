@@ -4,7 +4,7 @@ interface
 
 uses
   MConnect, ULogUtils, SysUtils, DBClient, BEReport, ToolsUnit, IdSMTP, IdMessage, IdSSLOpenSSL,
-  IdExplicitTLSClientServerBase, IdAttachmentFile, IniFiles, CommonUtilities;
+  IdExplicitTLSClientServerBase, IdAttachmentFile, IniFiles, CommonUtilities, Variants;
 
 //TODO SET INTO CONFIG FILE
 var
@@ -17,6 +17,7 @@ var
   EFrom: String = 'info@profiplus.bg';
   ESubject: String = 'Нова фактура от ПРОФИ ПЛЮС ООД';
   EBody: String = 'Ф-ра номер: %s от дата: %s';
+  ETest: Boolean = False;
 
 const
   InvoiceSelectSQL = 'SELECT ie.id, ie.invoice_id, i.invoicedate, i.invoiceno, i.totalvat, c.name, c.e_mail FROM invoice_email ie, invoice i, client c ' +
@@ -83,8 +84,13 @@ begin
     );
 
     Msg.From.Address := EFrom;
-    Msg.Recipients.Add.Address := Email; //'dragomirior@yahoo.com'; //TODO change with email
-    //Msg.Recipients.Add.Address := 'jolianmilev@gmail.com'; //TODO change with email
+    if not ETest then
+      Msg.Recipients.Add.Address := Email
+    else begin
+      Msg.Recipients.Add.Address := 'dragomirior@yahoo.com'; //TODO change with email
+      Msg.Recipients.Add.Address := 'jolianmilev@gmail.com'; //TODO change with email
+    end;
+
     Msg.CharSet := 'windows-1251';
 
     Msg.Body.Clear;
@@ -111,7 +117,7 @@ procedure SendPdfInvoice();
 var
   ServerData: TDispatchConnection;
   cdsMq, cdsMq1: TClientDataSet;
-  AStatus, s, InvoicePdf, Body: String;
+  AStatus, s, InvoicePdf, Body, Descr: String;
   Ini: TMemIniFile;
 begin
   try
@@ -126,10 +132,11 @@ begin
     EFrom := Ini.ReadString('Options', 'From', 'info@profiplus.bg');
     ESubject := Ini.ReadString('Options', 'Subject', 'Нова фактура от ПРОФИ ПЛЮС ООД');
     EBody := Ini.ReadString('Options', 'Body', 'Ф-ра номер: %s от дата: %s');
+    ETest := Ini.ReadString('Options', 'Test', '0') = '1';
 
     s := 'Connect to KAMI Server....';
     ServerData := TDCOMConnection.Create(nil);
-    ServerData.ServerName := 'Server.mtKAMI2014_SL';
+    ServerData.ServerName := 'ServerX64.mtKAMIx64_SL';
 
     try
       ServerData.Connected := True;
@@ -153,20 +160,24 @@ begin
     cdsMq.CommandText := InvoiceSelectSQL;
     cdsMq.Open;
 
-    WriteToLog('_', 'Invoice count', IntToStr(cdsMq.RecordCount));
+    WriteToLog('', 'Invoice count: ' +IntToStr(cdsMq.RecordCount));
     if cdsMq.RecordCount > 0 then begin
       cdsMq.First;
       while not cdsMq.Eof do begin
         AStatus := '3';
+        Descr := '';
         Sleep(50);
         InvoicePdf := ExportPdf(cdsMq, ServerData);
 
         Sleep(50);
         Body := Format(EBody, [cdsMq.FieldByName('INVOICENO').AsString, FormatDateTime('dd.mm.yyyy', cdsMq.FieldByName('INVOICEDATE').AsDateTime)]);
-        if SendEmail(InvoicePdf, cdsMq.FieldByName('E_MAIL').AsString, Body) then
+        if SendEmail(InvoicePdf, cdsMq.FieldByName('E_MAIL').AsString, Body) then begin
           AStatus := '2' ;
+          Descr := FormatDateTime('yyyy-mm-dd hh:nn:ss', Now) + ' ' + cdsMq.FieldByName('E_MAIL').AsString;
+        end;
 
-        cdsMq1.CommandText := 'UPDATE invoice_email SET status = ' + AStatus + ' WHERE ID = ' +  cdsMq.FieldByName('ID').AsString;
+        cdsMq1.CommandText := 'UPDATE invoice_email SET status = ' + AStatus + ', Description = ' + QuotedStr(Descr) +
+          ' WHERE ID = ' +  cdsMq.FieldByName('ID').AsString;
         cdsMq1.Execute;
 
         cdsMq.Next;

@@ -8,7 +8,7 @@ uses
   ppComm, ppProd, ppClass, ppReport, ppBands, ppRelatv, ppCache, ppDBBDE,
   ActnList, ppEndUsr, ppTypes, ppPrnabl, ppCtrls, ppVar, ppModule, daDatMod,
   ppSubRpt, ppArchiv, Buttons, XPMenu, Graphics, MConnect, Variants,
-  System.Actions;
+  System.Actions, ppDesignLayer, ppParameter;
 
 const
    cPipelinesCount = 5;
